@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex">
+<title>Ficha de Anamnese · CS HADA 肌</title>
+<meta name="claude:search" content="Ficha de anamnese online da CS HADA, em português e espanhol. A cliente responde passo a passo sobre dados pessoais, rotina e cuidados faciais ou corporais, em tons de creme e dourado. Também conhecida como formulário de avaliação inicial ou intake.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F5EFE3'/%3E%3Ctext x='32' y='46' font-size='40' text-anchor='middle' fill='%23B08D57' font-family='serif'%3E肌%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --washi:#F5EFE3; --paper:#FCFAF5; --ink:#3A332B; --muted:#7D7263;
+  --gold:#B08D57; --gold-d:#8A6C3B; --gold-soft:#F7EEDB; --line:#E3D9C8;
+  --err:#A4423A; --ok:#5E7A5A;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:16px}
+[hidden]{display:none!important}
+body{
+  margin:0; color:var(--ink); line-height:1.65; font-size:17px;
+  font-family:'Shippori Mincho','Hiragino Mincho ProN','Yu Mincho','Noto Serif JP',Georgia,'Times New Roman',serif;
+  background:linear-gradient(180deg,#EFE5D1 0,#F7F2E7 360px,#F7F2E7 100%);
+  min-height:100vh; min-height:100dvh;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+.wrap{max-width:720px;margin:0 auto;padding:22px 18px 64px}
+.lang{display:flex;justify-content:center;gap:8px;margin:0 0 10px}
+.lang button{font:inherit;font-size:14.5px;min-height:38px;padding:6px 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.lang button[aria-pressed=true]{border-color:var(--gold);background:var(--gold-soft);color:var(--gold-d);font-weight:500}
+.lang button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+header{text-align:center;padding:8px 0 8px}
+.mark{font-size:64px;line-height:1;color:var(--gold);margin:0}
+.brand{margin:10px 0 0;font-size:15px;letter-spacing:.32em;color:var(--gold-d);font-weight:500}
+h1{font-weight:500;font-size:clamp(26px,6vw,34px);line-height:1.25;margin:18px 0 0}
+.intro{margin:16px auto 0;max-width:34em;color:var(--muted);font-size:16.5px}
+.intro strong{color:var(--ink);font-weight:500}
+.rule{width:44px;height:1px;background:var(--gold);margin:24px auto 0;border:0}
+.later .intro,.later .rule{display:none}
+.later header{padding-bottom:0}
+
+.banner{margin:20px 0 0;padding:14px 16px;border:1px solid var(--gold);background:var(--gold-soft);border-radius:12px;font-size:15.5px}
+.banner p{margin:0 0 10px}
+.banner .row{display:flex;gap:10px;flex-wrap:wrap}
+
+.prog{margin:28px 0 18px}
+.prog-top{display:flex;justify-content:space-between;font-size:14.5px;color:var(--muted);margin-bottom:8px}
+.pnote{margin:10px 0 0;font-size:14.5px;color:var(--muted)}
+.bar{height:3px;background:var(--line);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .35s ease}
+
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:26px 20px 22px}
+.card h2{font-weight:500;font-size:clamp(22px,5vw,26px);line-height:1.3;margin:0}
+.card h2:focus{outline:none}
+.lead{margin:6px 0 0;color:var(--muted);font-size:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px 14px;margin-top:22px}
+.field{grid-column:1/-1;min-width:0}
+.field.half{grid-column:span 1}
+.fs{border:0;margin:0;padding:0;min-width:0}
+legend,.lbl{display:block;padding:0;font-size:16.5px;font-weight:500;margin:0 0 8px;line-height:1.45}
+.otag{color:var(--muted);font-weight:400;font-size:14.5px;margin-left:.35em}
+.hint{margin:-4px 0 8px;font-size:14.5px;color:var(--muted)}
+
+input[type=text],input[type=tel],input[type=email],input[type=date],input[type=time],input[type=number],textarea{
+  display:block;width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fff;
+  border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-height:48px;
+  -webkit-appearance:none;appearance:none;line-height:1.4
+}
+textarea{resize:vertical;min-height:96px}
+input::placeholder,textarea::placeholder{color:#B3A894}
+input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and-time-value{text-align:left}
+input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+
+.opts{display:grid;gap:8px}
+.opts.cols{grid-template-columns:1fr}
+@media(min-width:560px){.opts.cols{grid-template-columns:1fr 1fr}}
+.optwrap{min-width:0}
+.optwrap.wide{grid-column:1/-1}
+.grp{grid-column:1/-1;margin:8px 0 0;font-size:14.5px;color:var(--gold-d);font-weight:500}
+.grp:first-child{margin-top:0}
+.opt{display:block;position:relative;cursor:pointer}
+.opt input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+.opt > span{display:flex;align-items:center;gap:12px;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;line-height:1.35;transition:border-color .15s,background .15s}
+.opt > span::before{content:"";flex:0 0 18px;width:18px;height:18px;border:1.5px solid #CDBFA8;border-radius:50%;background:#fff}
+.opt.ck > span::before{border-radius:5px}
+.opt input:checked + span{border-color:var(--gold);background:var(--gold-soft)}
+.opt input:checked + span::before{background:var(--gold);border-color:var(--gold);box-shadow:inset 0 0 0 3.5px #fff}
+.opt input:focus-visible + span{outline:2px solid var(--gold);outline-offset:2px}
+@media(hover:hover){.opt:hover > span{border-color:var(--gold)}}
+.sub{margin:8px 0 2px 4px;padding-left:14px;border-left:1px solid var(--gold)}
+.sub .opts{margin-top:2px}
+
+.opts.cards{grid-template-columns:1fr}
+.cards .opt > span{padding:14px 16px}
+.cards .opt > span::before{display:none}
+.kj{font-weight:400;font-size:30px;line-height:1;color:var(--gold);flex:0 0 38px;text-align:center}
+.cards .opt input:checked + span .kj{color:var(--gold-d)}
+@media(min-width:560px){
+  .opts.cards{grid-template-columns:repeat(3,1fr)}
+  .cards .opt > span{flex-direction:column;justify-content:center;text-align:center;gap:6px;min-height:112px}
+  .kj{flex:none}
+}
+
+.err{display:none;margin:7px 0 0;color:var(--err);font-size:14.5px}
+.field.bad .err{display:block}
+.field.bad input[type=text],.field.bad input[type=tel],.field.bad input[type=email],.field.bad input[type=date],.field.bad input[type=time],.field.bad input[type=number],.field.bad textarea{border-color:var(--err)}
+.field.bad .opt > span{border-color:#D9B4AF}
+
+.termo{margin:0;padding:0;list-style:none;display:grid;gap:12px;font-size:16px}
+.termo li{padding-left:18px;position:relative}
+.termo li::before{content:"";position:absolute;left:0;top:.8em;width:6px;height:1px;background:var(--gold)}
+.termo .foto{background:var(--gold-soft);border:1px solid #E6D3AE;border-radius:12px;padding:14px 16px 14px 28px}
+.termo .foto::before{left:14px}
+.datebox{margin:0;color:var(--muted);font-size:15.5px}
+
+.nav{display:flex;gap:12px;justify-content:space-between;margin-top:30px}
+.btn{font:inherit;font-size:16.5px;font-weight:500;min-height:50px;padding:12px 26px;border-radius:999px;border:1px solid var(--gold);background:var(--gold);color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn:hover{background:var(--gold-d);border-color:var(--gold-d)}
+.btn.ghost{background:transparent;color:var(--gold-d)}
+.btn.ghost:hover{background:var(--gold-soft)}
+.btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.btn[disabled]{opacity:.6;cursor:wait}
+.nav .btn{flex:1 1 0}
+.nav .btn.ghost{flex:0 1 38%}
+.formerr{margin:18px 0 0;padding:14px 16px;border:1px solid #D9B4AF;background:#FBF1EF;border-radius:12px;color:#6F2A24;font-size:15.5px}
+.formerr p{margin:0 0 10px}
+.formerr p:last-child{margin:0}
+.done{text-align:center;padding:36px 22px}
+.done .mark{font-size:56px}
+.done h2{margin-top:14px}
+.done p{max-width:30em;margin:14px auto 0;color:var(--muted)}
+.done .btn{margin-top:24px}
+footer{text-align:center;margin-top:30px;font-size:14.5px;color:var(--muted)}
+footer p{margin:4px 0}
+noscript p{padding:20px;text-align:center}
+@media(max-width:380px){.card{padding:22px 16px 20px}.grid{gap:20px 10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="lang" role="group" aria-label="Idioma / Idioma">
+    <button type="button" data-l="pt" aria-pressed="true" lang="pt">Português</button>
+    <button type="button" data-l="es" aria-pressed="false" lang="es">Español</button>
+  </div>
+  <header>
+    <p class="mark" aria-hidden="true">肌</p>
+    <p class="brand">CS HADA</p>
+    <h1 data-pt="Ficha de Anamnese">Ficha de Anamnese</h1>
+    <p class="intro" data-s="intro"></p>
+    <hr class="rule">
+  </header>
+
+  <div class="banner" id="iab" hidden>
+    <p data-s="iab"></p>
+    <div class="row">
+      <button type="button" class="btn ghost" id="copy" data-pt="Copiar link">Copiar link</button>
+      <button type="button" class="btn ghost" id="iab-x" data-pt="Continuar aqui">Continuar aqui</button>
+    </div>
+  </div>
+
+  <noscript><p>Para preencher a ficha, ative o JavaScript do navegador ou fale com a CS HADA pelo WhatsApp: +81 80 6446 6535.<br>Para completar la ficha, activa JavaScript en tu navegador o escribe a CS HADA por WhatsApp: +81 80 6446 6535.</p></noscript>
+
+  <div id="app" hidden>
+    <div class="prog" aria-live="polite">
+      <div class="prog-top"><span id="plabel"></span></div>
+      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="pbar"><i id="pfill"></i></div>
+      <p class="pnote" data-s="pnote"></p>
+    </div>
+    <form id="form" novalidate autocomplete="on">
+      <div id="steps"></div>
+      <div style="position:absolute;left:-9999px" aria-hidden="true"><label>No<input type="text" name="_gotcha" id="gotcha" tabindex="-1" autocomplete="off"></label></div>
+      <div id="formerr" class="formerr" role="alert" hidden></div>
+      <div class="nav">
+        <button type="button" class="btn ghost" id="back" data-pt="Voltar" hidden>Voltar</button>
+        <button type="submit" class="btn" id="next">Continuar</button>
+      </div>
+    </form>
+  </div>
+
+  <section class="card done" id="done" hidden aria-live="polite">
+    <p class="mark" aria-hidden="true">肌</p>
+    <h2 tabindex="-1" id="donetitle"></h2>
+    <p data-s="donetext"></p>
+    <a class="btn" id="wa" href="#" target="_blank" rel="noopener" data-pt="Falar pelo WhatsApp">Falar pelo WhatsApp</a>
+  </section>
+
+  <footer>
+    <p data-s="foot1"></p>
+    <p>CS HADA 肌 · WhatsApp +81 80 6446 6535</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* ============ AJUSTES ============ */
+var ENDPOINT = 'https://formspree.io/f/xeakjjrg';   // endereço do seu Formspree
+var WHATSAPP = '818064466535';
+/* ================================== */
+
+/* ---------- idioma ---------- */
+var lang='pt';
+(function(){
+  var q=(location.search.match(/[?&]lang=(pt|es)/)||[])[1];
+  if(q) lang=q; else if(/^es/i.test(navigator.language||'')) lang='es';
+})();
+
+/* Dicionário: a chave é o texto em português (também é o valor enviado no e-mail). */
+var ES={
+ 'Ficha de Anamnese':'Ficha de Anamnesis',
+ 'Copiar link':'Copiar enlace','Continuar aqui':'Continuar aquí','Link copiado':'Enlace copiado','Copie o endereço pela barra':'Copia la dirección desde la barra',
+ 'Voltar':'Volver','Continuar':'Continuar','Enviar minha ficha':'Enviar mi ficha','Enviando…':'Enviando…','Passo':'Paso','de':'de',
+ 'Falar pelo WhatsApp':'Hablar por WhatsApp','Avisar pelo WhatsApp':'Avisar por WhatsApp',
+ '(opcional)':'(opcional)','Responda para continuar.':'Responde para continuar.',
+ 'Não foi possível enviar agora. Confira sua conexão e tente de novo. Se continuar, abra este link no Safari ou no Chrome, ou envie um aviso pelo WhatsApp que eu cuido do restante.':'No fue posible enviar ahora. Revisa tu conexión e inténtalo de nuevo. Si continúa, abre este enlace en Safari o en Chrome, o envíame un aviso por WhatsApp y yo me encargo del resto.',
+ 'sua ficha chegou até mim':'tu ficha llegó hasta mí','Sua ficha chegou até mim':'Tu ficha llegó hasta mí',
+ 'Data: ':'Fecha: ',
+ /* passos */
+ 'Quem é você':'Quién eres','Para começarmos, conte-me um pouco sobre você.':'Para comenzar, cuéntame un poco sobre ti.',
+ 'Sua saúde':'Tu salud','Marque o que faz parte da sua vida hoje ou já fez.':'Marca lo que forma parte de tu vida hoy o lo que ya has vivido.',
+ 'Seu ritmo de vida':'Tu ritmo de vida','O cuidado começa pela rotina que sustenta a sua pele e o seu corpo.':'El cuidado comienza por la rutina que sostiene tu piel y tu cuerpo.',
+ 'Seu desejo para esta jornada':'Tu deseo para esta jornada','Aqui o que importa é o que você sente e o que deseja.':'Aquí lo que importa es lo que sientes y lo que deseas.',
+ 'Caminho Facial 肌':'Camino Facial 肌','Sobre a sua pele e o cuidado que ela recebe hoje.':'Sobre tu piel y el cuidado que recibe hoy.',
+ 'Caminho Corporal':'Camino Corporal','Sobre o seu corpo e o abdômen, que guarda tanto do que sentimos.':'Sobre tu cuerpo y tu abdomen, que guarda tanto de lo que sentimos.',
+ 'Termo de cuidado':'Acuerdo de cuidado','Um último passo, para que o nosso cuidado seja claro e seguro.':'Un último paso, para que nuestro cuidado sea claro y seguro.',
+ /* quem */
+ 'Nome completo':'Nombre completo','Data de nascimento':'Fecha de nacimiento','Informe uma data de nascimento válida.':'Indica una fecha de nacimiento válida.',
+ 'Com o código do país.':'Con el código del país.','Informe um número de WhatsApp válido.':'Indica un número de WhatsApp válido.',
+ 'E-mail':'Correo electrónico','Confira o e-mail digitado.':'Revisa el correo que escribiste.',
+ 'Como conheceu a CS HADA':'Cómo conociste CS HADA','Indicação':'Recomendación',
+ 'Qual caminho deseja percorrer?':'¿Qué camino deseas recorrer?','Facial e Corporal':'Facial y Corporal',
+ /* saúde */
+ 'Cuidados de segurança':'Cuidados de seguridad','Gestante ou amamentando':'Embarazada o en lactancia','Marca-passo':'Marcapasos',
+ 'Próteses, pinos ou placas metálicas':'Prótesis, pernos o placas metálicas','Hipertensão ou hipotensão':'Hipertensión o hipotensión',
+ 'Condição cardíaca':'Condición cardíaca','Alterações hormonais ou da tireoide':'Alteraciones hormonales o de la tiroides',
+ 'Histórico oncológico':'Antecedentes oncológicos','Doença de pele (psoríase, eczema, dermatite…)':'Enfermedad de la piel (psoriasis, eczema, dermatitis…)',
+ 'Tendência a queloides ou cicatrização difícil':'Tendencia a queloides o cicatrización difícil','Nenhuma das opções':'Ninguna de las opciones',
+ 'Uso de canetas emagrecedoras (GLP-1)':'Uso de plumas inyectables para adelgazar (GLP-1)','Outro':'Otro','Qual?':'¿Cuál?','Não utilizo':'No utilizo',
+ 'Há quanto tempo utiliza?':'¿Hace cuánto tiempo lo utilizas?','Ex.: 3 meses':'Ej.: 3 meses',
+ 'Alergias (cosméticos, óleos essenciais, alimentos, medicamentos)':'Alergias (cosméticos, aceites esenciales, alimentos, medicamentos)',
+ 'Nenhuma':'Ninguna','Sim':'Sí','Não':'No','Quais?':'¿Cuáles?','Nenhum':'Ninguno',
+ 'Medicamentos ou suplementos em uso':'Medicamentos o suplementos en uso','Cirurgias ou procedimentos estéticos anteriores':'Cirugías o procedimientos estéticos anteriores',
+ 'Acompanhamento médico atual':'Seguimiento médico actual','Com qual especialidade?':'¿Con qué especialidad?',
+ /* ritmo */
+ 'Dorme às':'Duermes a las','Acorda às':'Despiertas a las','Como é o seu sono':'Cómo es tu sueño','Leve ou interrompido':'Ligero o interrumpido',
+ 'Acordo cansada':'Despierto cansada','Minha mente não desliga':'Mi mente no se apaga','Sono tranquilo':'Sueño tranquilo',
+ 'Água por dia (litros)':'Agua al día (litros)','Informe a quantidade de litros (de 0 a 10).':'Indica la cantidad de litros (de 0 a 10).',
+ 'Alimentação':'Alimentación','Muitos industrializados':'Muchos ultraprocesados','Pouca proteína':'Poca proteína','Muito açúcar ou carboidrato':'Mucha azúcar o carbohidratos',
+ 'Preso':'Estreñido','Após as refeições':'Después de las comidas','Estufamento':'Hinchazón','Refluxo':'Reflujo','Sonolência':'Somnolencia',
+ 'Movimento':'Movimiento','Sedentária':'Sedentaria','Leve':'Ligero','Nível de estresse':'Nivel de estrés','Baixo':'Bajo',
+ 'Fumo':'Tabaco','Álcool':'Alcohol','Frequente':'Frecuente','Marque o que se aplica.':'Marca lo que corresponda.','Menopausa':'Menopausia',
+ 'Uso anticoncepcional ou reposição hormonal':'Uso de anticonceptivo o terapia hormonal',
+ /* desejo */
+ 'O que você mais deseja cuidar agora?':'¿Qué deseas cuidar más en este momento?','Há quanto tempo isso a incomoda?':'¿Hace cuánto tiempo te incomoda?','Ex.: 2 anos':'Ej.: 2 años',
+ 'Já fez outros tratamentos?':'¿Has hecho otros tratamientos?','Quais, e como foi?':'¿Cuáles, y cómo fue?',
+ 'Como gostaria de se sentir ao final desta jornada?':'¿Cómo te gustaría sentirte al final de esta jornada?',
+ /* facial */
+ 'Tipo de pele':'Tipo de piel','Oleosa':'Grasa','Mista':'Mixta','Sensibilidade':'Sensibilidad','Vermelhidão':'Enrojecimiento','Ardência':'Ardor','Descamação':'Descamación',
+ 'Rosácea ou vasinhos':'Rosácea o capilares visibles','Exposição ao sol':'Exposición al sol','Pouca':'Poca','Protetor solar':'Protector solar','Diário':'Diario','Às vezes':'A veces','Raramente':'Rara vez',
+ 'I é pele muito clara, que queima com facilidade. VI é pele muito escura.':'I es piel muy clara, que se quema con facilidad. VI es piel muy oscura.',
+ 'O que você deseja cuidar':'¿Qué deseas cuidar?','Pele':'Piel','Acne e textura':'Acné y textura','Olheiras':'Ojeras',
+ 'Linhas de expressão':'Líneas de expresión','Falta de viço':'Falta de luminosidad','Desidratação':'Deshidratación',
+ 'Manchas solares':'Manchas solares','Manchas pós-acne':'Manchas post-acné','Manchas de gestação':'Manchas del embarazo',
+ 'Acne':'Acné','Cravos':'Puntos negros','Cicatrizes de acne':'Cicatrices de acné','Olheiras arroxeadas':'Ojeras violáceas','Olheiras escurecidas':'Ojeras oscuras',
+ 'Produtos que usa hoje':'Productos que usas hoy','Se não usa nenhum, escreva “Nenhum”.':'Si no usas ninguno, escribe “Ninguno”.',
+ 'Ácidos, retinoides ou tratamentos dermatológicos nos últimos 30 dias':'Ácidos, retinoides o tratamientos dermatológicos en los últimos 30 días',
+ 'Injetáveis ou laser nos últimos 6 meses':'Inyectables o láser en los últimos 6 meses',
+ /* corporal */
+ 'Outras':'Otras','Celulite':'Celulitis','Gordura localizada':'Grasa localizada','Estrias':'Estrías','Inchaço e retenção':'Hinchazón y retención de líquidos','Abdômen':'Abdomen',
+ 'Pernas pesadas':'Piernas pesadas','Pós-operatório':'Posoperatorio','Regiões':'Zonas','Coxas':'Muslos','Culotes':'Cartucheras','Braços':'Brazos','Costas':'Espalda',
+ 'Cirurgias abdominais ou cicatrizes':'Cirugías abdominales o cicatrices','Cesárea':'Cesárea',
+ 'Sensibilidade ou aderência na cicatriz':'Sensibilidad o adherencia en la cicatriz','Não tenho cicatriz':'No tengo cicatriz',
+ 'Inchaço':'Hinchazón','Ao acordar':'Al despertar','Ao longo do dia':'A lo largo del día','Ao final do dia':'Al final del día','Não sinto':'No siento',
+ 'Marcas de meia ou roupa':'Marcas de medias o ropa','Endometriose, miomas ou SOP':'Endometriosis, miomas o SOP','Tensão ou aperto no abdômen':'Tensión u opresión en el abdomen',
+ /* termo */
+ 'Confirmação':'Confirmación','Li e concordo com o termo de cuidado':'He leído y estoy de acuerdo con el acuerdo de cuidado','Marque a confirmação para continuar.':'Marca la confirmación para continuar.',
+ 'Divulgação nas redes sociais':'Difusión en redes sociales',
+ 'A divulgação das imagens nas redes da CS HADA acontece apenas com a sua autorização, e a sua escolha não altera o cuidado.':'La difusión de las imágenes en las redes de CS HADA ocurre solo con tu autorización, y tu elección no altera el cuidado.',
+ 'Autorizo, preservando minha identidade':'Autorizo, preservando mi identidad','Não autorizo':'No autorizo',
+ 'Assinatura (digite seu nome completo)':'Firma (escribe tu nombre completo)'
+};
+
+/* Textos longos com formatação */
+var S={
+ intro:{pt:'<strong>Bem-vinda ao seu cuidado.</strong> Cada pele e cada corpo têm uma história. Estas perguntas me ajudam a conhecer a sua, para que o cuidado seja feito sob medida para você. Responda com calma e sinceridade.',
+        es:'<strong>Bienvenida a tu cuidado.</strong> Cada piel y cada cuerpo tienen una historia. Estas preguntas me ayudan a conocer la tuya, para que el cuidado sea hecho a tu medida. Responde con calma y sinceridad.'},
+ iab:{pt:'Para enviar sua ficha com segurança, abra este link no <strong>Safari</strong> ou no <strong>Chrome</strong>. Abrir direto de dentro do Instagram ou do WhatsApp pode impedir o envio.',
+      es:'Para enviar tu ficha con seguridad, abre este enlace en <strong>Safari</strong> o en <strong>Chrome</strong>. Abrirlo directamente desde Instagram o WhatsApp puede impedir el envío.'},
+ pnote:{pt:'Todas as perguntas são obrigatórias, exceto as marcadas como opcionais.',es:'Todas las preguntas son obligatorias, excepto las marcadas como opcionales.'},
+ foot1:{pt:'Suas informações são tratadas com sigilo e usadas apenas para o seu cuidado.',es:'Tu información se trata con confidencialidad y se usa solo para tu cuidado.'},
+ donetext:{pt:'Obrigada por confiar o seu cuidado à CS HADA. Vou ler cada resposta com atenção e entro em contato pelo WhatsApp para darmos o próximo passo.',
+           es:'Gracias por confiar tu cuidado a CS HADA. Leeré cada respuesta con atención y me pondré en contacto contigo por WhatsApp para dar el siguiente paso.'},
+ termo:{pt:'<ul class="termo">'+
+   '<li>Declaro que as informações aqui prestadas são verdadeiras. Compreendo que omitir dados de saúde pode comprometer a segurança do cuidado.</li>'+
+   '<li>Compreendo que os resultados variam de pessoa para pessoa e que os cuidados da CS HADA são estéticos, sem caráter médico.</li>'+
+   '<li class="foto"><strong>Registro fotográfico:</strong> o registro de fotos é parte obrigatória do cuidado, para fotodocumentação e acompanhamento da sua evolução. As imagens são de uso interno e tratadas com sigilo e respeito à sua identidade.</li>'+
+   '<li>Avisos de ausência devem ser feitos com 24 horas de antecedência. Sessões sem aviso prévio são consideradas realizadas.</li>'+
+   '<li>Há tolerância de 15 minutos de atraso.</li></ul>',
+  es:'<ul class="termo">'+
+   '<li>Declaro que la información aquí proporcionada es verdadera. Comprendo que omitir datos de salud puede comprometer la seguridad del cuidado.</li>'+
+   '<li>Comprendo que los resultados varían de una persona a otra y que los cuidados de CS HADA son estéticos, sin carácter médico.</li>'+
+   '<li class="foto"><strong>Registro fotográfico:</strong> el registro de fotos es parte obligatoria del cuidado, para la fotodocumentación y el seguimiento de tu evolución. Las imágenes son de uso interno y se tratan con confidencialidad y respeto a tu identidad.</li>'+
+   '<li>Los avisos de ausencia deben hacerse con 24 horas de anticipación. Las sesiones sin aviso previo se consideran realizadas.</li>'+
+   '<li>Hay una tolerancia de 15 minutos de retraso.</li></ul>'}
+};
+
+function L(s){ return (lang==='es' && Object.prototype.hasOwnProperty.call(ES,s)) ? ES[s] : s; }
+
+var NONE='Nenhuma das opções';
+var today=new Date();
+var todayISO=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');
+var ROMAN=['I','II','III','IV','V','VI','VII','VIII'];
+
+function simNao(k,label,detail,neg){
+  return {k:k,label:label,t:'radio',o:[neg,{v:'Sim',detail:detail}]};
+}
+
+var steps=[
+ {id:'quem', title:'Quem é você', lead:'Para começarmos, conte-me um pouco sobre você.', fields:[
+   {k:'nome',label:'Nome completo',t:'text',ac:'name',check:function(v){return v.length>=3}},
+   {k:'nascimento',label:'Data de nascimento',t:'date',max:todayISO,min:'1920-01-01',ac:'bday',msg:'Informe uma data de nascimento válida.'},
+   {k:'whatsapp',label:'WhatsApp',t:'tel',ac:'tel',ph:'+55 11 90000-0000',hint:'Com o código do país.',check:function(v){return v.replace(/\D/g,'').length>=8},msg:'Informe um número de WhatsApp válido.'},
+   {k:'email',label:'E-mail',t:'email',ac:'email',opt:true,check:function(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)},msg:'Confira o e-mail digitado.'},
+   {k:'conheceu',label:'Como conheceu a CS HADA',t:'radio',o:['Instagram/Facebook','WhatsApp','Indicação']},
+   {k:'caminho',label:'Qual caminho deseja percorrer?',t:'radio',cards:true,o:[{v:'Facial',kanji:'顔'},{v:'Corporal',kanji:'体'},{v:'Facial e Corporal',kanji:'両'}]}
+ ]},
+ {id:'saude', title:'Sua saúde', lead:'Marque o que faz parte da sua vida hoje ou já fez.', fields:[
+   {k:'seguranca',label:'Cuidados de segurança',t:'check',cols:true,o:[
+     'Gestante ou amamentando','Marca-passo','Próteses, pinos ou placas metálicas','Epilepsia','Diabetes',
+     'Hipertensão ou hipotensão','Condição cardíaca','Alterações hormonais ou da tireoide','Histórico oncológico',
+     'Doença de pele (psoríase, eczema, dermatite…)','Tendência a queloides ou cicatrização difícil',
+     {v:NONE,exclusive:true}]},
+   {k:'glp1',label:'Uso de canetas emagrecedoras (GLP-1)',t:'radio',cols:true,o:[
+     'Ozempic','Wegovy','Mounjaro','Saxenda',{v:'Outro',detail:'Qual?'},{v:'Não utilizo'}]},
+   {k:'glp1tempo',label:'Há quanto tempo utiliza?',t:'text',ph:'Ex.: 3 meses',showIf:function(d){return d.glp1 && d.glp1.indexOf('Não utilizo')!==0}},
+   simNao('alergias','Alergias (cosméticos, óleos essenciais, alimentos, medicamentos)','Quais?','Nenhuma'),
+   simNao('medicamentos','Medicamentos ou suplementos em uso','Quais?','Nenhum'),
+   simNao('cirurgias','Cirurgias ou procedimentos estéticos anteriores','Quais?','Nenhum'),
+   simNao('acompanhamento','Acompanhamento médico atual','Com qual especialidade?','Não')
+ ]},
+ {id:'ritmo', title:'Seu ritmo de vida', lead:'O cuidado começa pela rotina que sustenta a sua pele e o seu corpo.', fields:[
+   {k:'dorme',label:'Dorme às',t:'time',half:true},
+   {k:'acorda',label:'Acorda às',t:'time',half:true},
+   {k:'sono',label:'Como é o seu sono',t:'check',cols:true,o:['Leve ou interrompido','Acordo cansada','Minha mente não desliga',{v:'Sono tranquilo',exclusive:true}]},
+   {k:'agua',label:'Água por dia (litros)',t:'number',step:'0.1',min:'0',max:'10',inputmode:'decimal',ph:'Ex.: 1,5',msg:'Informe a quantidade de litros (de 0 a 10).'},
+   {k:'alimentacao',label:'Alimentação',t:'check',cols:true,o:[{v:'Equilibrada',exclusive:true},'Muitos industrializados','Pouca proteína','Muito açúcar ou carboidrato']},
+   {k:'intestino',label:'Intestino',t:'radio',cols:true,o:['Regular','Preso','Irregular']},
+   {k:'refeicoes',label:'Após as refeições',t:'check',cols:true,o:['Estufamento','Gases','Refluxo','Sonolência',{v:'Tranquila',exclusive:true}]},
+   {k:'movimento',label:'Movimento',t:'radio',cols:true,o:['Sedentária','Leve','Moderado','Intenso']},
+   {k:'estresse',label:'Nível de estresse',t:'radio',cols:true,o:['Baixo','Moderado','Alto']},
+   {k:'fumo',label:'Fumo',t:'radio',cols:true,o:['Sim','Não']},
+   {k:'alcool',label:'Álcool',t:'radio',cols:true,o:['Nunca','Social','Frequente']},
+   {k:'ciclo',label:'Ciclo menstrual',t:'check',cols:true,hint:'Marque o que se aplica.',o:['Regular','Irregular','Menopausa','Uso anticoncepcional ou reposição hormonal']}
+ ]},
+ {id:'desejo', title:'Seu desejo para esta jornada', lead:'Aqui o que importa é o que você sente e o que deseja.', fields:[
+   {k:'desejo',label:'O que você mais deseja cuidar agora?',t:'textarea'},
+   {k:'tempo',label:'Há quanto tempo isso a incomoda?',t:'text',ph:'Ex.: 2 anos'},
+   simNao('anteriores','Já fez outros tratamentos?','Quais, e como foi?','Não'),
+   {k:'sentir',label:'Como gostaria de se sentir ao final desta jornada?',t:'textarea'}
+ ]},
+ {id:'facial', title:'Caminho Facial 肌', lead:'Sobre a sua pele e o cuidado que ela recebe hoje.', pre:'Facial · ',
+  show:function(d){return /Facial/.test(d.caminho||'')}, fields:[
+   {k:'f_tipo',label:'Tipo de pele',t:'radio',cols:true,o:['Normal','Oleosa','Seca','Mista']},
+   {k:'f_sens',label:'Sensibilidade',t:'radio',o:['Não',{v:'Sim',sub:['Vermelhidão','Ardência','Descamação','Rosácea ou vasinhos']}]},
+   {k:'f_sol',label:'Exposição ao sol',t:'radio',cols:true,o:['Pouca','Moderada','Frequente']},
+   {k:'f_prot',label:'Protetor solar',t:'radio',cols:true,o:['Diário','Às vezes','Raramente']},
+   {k:'f_foto',label:'Fototipo',t:'radio',opt:true,cols:true,hint:'I é pele muito clara, que queima com facilidade. VI é pele muito escura.',o:['I','II','III','IV','V','VI']},
+   {k:'f_cuidar',label:'O que você deseja cuidar',t:'check',cols:true,o:[
+     {group:'Pele'},'Linhas de expressão','Flacidez','Falta de viço','Desidratação',
+     {group:'Manchas'},'Manchas solares','Manchas pós-acne','Melasma','Manchas de gestação',
+     {group:'Acne e textura'},'Acne','Cravos','Cicatrizes de acne','Poros dilatados',
+     {group:'Olheiras'},'Olheiras arroxeadas','Olheiras escurecidas']},
+   {k:'f_produtos',label:'Produtos que usa hoje',t:'textarea',hint:'Se não usa nenhum, escreva “Nenhum”.'},
+   simNao('f_acidos','Ácidos, retinoides ou tratamentos dermatológicos nos últimos 30 dias','Quais?','Não'),
+   simNao('f_inj','Injetáveis ou laser nos últimos 6 meses','Quais?','Não')
+ ]},
+ {id:'corporal', title:'Caminho Corporal', lead:'Sobre o seu corpo e o abdômen, que guarda tanto do que sentimos.', pre:'Corporal · ',
+  show:function(d){return /Corporal/.test(d.caminho||'')}, fields:[
+   {k:'c_cuidar',label:'O que você deseja cuidar',t:'check',cols:true,o:['Celulite','Gordura localizada','Flacidez','Estrias','Inchaço e retenção','Abdômen','Pernas pesadas','Pós-operatório']},
+   {k:'c_regioes',label:'Regiões',t:'check',cols:true,o:['Abdômen','Flancos','Coxas','Culotes','Glúteos','Braços','Costas',{v:'Outras',detail:'Quais?'}]},
+   {k:'c_cirurgias',label:'Cirurgias abdominais ou cicatrizes',t:'check',cols:true,o:[{v:'Nenhuma',exclusive:true},'Cesárea','Laparoscopia','Abdominoplastia',{v:'Outras',detail:'Quais?'}]},
+   {k:'c_cicatriz',label:'Sensibilidade ou aderência na cicatriz',t:'radio',cols:true,o:['Sim','Não','Não tenho cicatriz']},
+   {k:'c_inchaco',label:'Inchaço',t:'check',cols:true,o:['Ao acordar','Ao longo do dia','Ao final do dia',{v:'Não sinto',exclusive:true}]},
+   {k:'c_marcas',label:'Marcas de meia ou roupa',t:'radio',cols:true,o:['Sim','Não']},
+   {k:'c_endo',label:'Endometriose, miomas ou SOP',t:'radio',cols:true,o:['Sim','Não']},
+   {k:'c_tensao',label:'Tensão ou aperto no abdômen',t:'radio',cols:true,o:['Sim','Não']}
+ ]},
+ {id:'termo', title:'Termo de cuidado', lead:'Um último passo, para que o nosso cuidado seja claro e seguro.', fields:[
+   {k:'t_html',t:'html',s:'termo'},
+   {k:'t_concordo',label:'Confirmação',pk:'Termo de cuidado',t:'check',o:['Li e concordo com o termo de cuidado'],msg:'Marque a confirmação para continuar.'},
+   {k:'t_redes',label:'Divulgação nas redes sociais',t:'radio',hint:'A divulgação das imagens nas redes da CS HADA acontece apenas com a sua autorização, e a sua escolha não altera o cuidado.',o:['Autorizo, preservando minha identidade','Não autorizo']},
+   {k:'t_data',t:'date_today'},
+   {k:'t_assina',label:'Assinatura (digite seu nome completo)',t:'text',ac:'name',check:function(v){return v.length>=3}}
+ ]}
+];
+
+/* ---------- utilidades ---------- */
+function h(tag,attrs){
+  var e=document.createElement(tag), a=attrs||{};
+  Object.keys(a).forEach(function(k){
+    var v=a[k]; if(v===false||v==null) return;
+    if(k==='class') e.className=v;
+    else if(k==='text') e.textContent=v;
+    else if(k==='pt'){ e.setAttribute('data-pt',v); e.textContent=L(v); }
+    else if(k==='ph'){ e.setAttribute('data-ph',v); e.setAttribute('placeholder',L(v)); }
+    else if(k==='pal'){ e.setAttribute('data-pal',v); e.setAttribute('aria-label',L(v)); }
+    else e.setAttribute(k, v===true?'':v);
+  });
+  for(var i=2;i<arguments.length;i++){
+    var c=arguments[i]; if(c==null) continue;
+    e.appendChild(c.nodeType?c:document.createTextNode(c));
+  }
+  return e;
+}
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function ov(o){return typeof o==='string'?{v:o}:o}
+function findOpt(f,v){for(var i=0;i<f.o.length;i++){var x=ov(f.o[i]); if(x.v===v) return x} return {v:v}}
+function longDate(){
+  try{return today.toLocaleDateString(lang==='es'?'es':'pt-BR',{day:'numeric',month:'long',year:'numeric'})}catch(e){return todayISO}
+}
+
+/* ---------- construção ---------- */
+function buildOptions(f){
+  var box=h('div',{class:'opts'+(f.cols?' cols':'')+(f.cards?' cards':'')});
+  f.o.forEach(function(raw,i){
+    var o=ov(raw);
+    if(o.group){ box.appendChild(h('p',{class:'grp',pt:o.group})); return; }
+    var id=f.k+'_'+i;
+    var inp=h('input',{type:f.t==='radio'?'radio':'checkbox',name:f.k,id:id,value:o.v});
+    var span=h('span',{});
+    if(o.kanji) span.appendChild(h('b',{class:'kj','aria-hidden':'true',text:o.kanji}));
+    span.appendChild(h('span',{pt:o.v}));
+    var lab=h('label',{class:'opt'+(f.t==='check'?' ck':''),for:id},inp,span);
+    var wrap=h('div',{class:'optwrap'+((o.detail||o.sub)?' wide':'')},lab);
+    if(o.detail){
+      wrap.appendChild(h('div',{class:'sub',hidden:true},
+        h('input',{type:'text',ph:o.detail,pal:o.detail,autocomplete:'off'})));
+    }
+    if(o.sub){
+      var sb=h('div',{class:'opts cols'});
+      o.sub.forEach(function(s,j){
+        var sid=f.k+'_s'+i+'_'+j;
+        sb.appendChild(h('div',{class:'optwrap'},h('label',{class:'opt ck',for:sid},
+          h('input',{type:'checkbox',id:sid,value:s}),h('span',{},h('span',{pt:s})))));
+      });
+      wrap.appendChild(h('div',{class:'sub',hidden:true},sb));
+    }
+    box.appendChild(wrap);
+  });
+  return box;
+}
+
+function buildField(f){
+  var w=h('div',{class:'field'+(f.half?' half':''),'data-k':f.k});
+  if(f.t==='html'){ w.setAttribute('data-s',f.s); return w; }
+  if(f.t==='date_today'){ w.appendChild(h('p',{class:'datebox'})); return w; }
+  if(f.t==='radio'||f.t==='check'){
+    var fs=h('fieldset',{class:'fs'});
+    var lg=h('legend',{},h('span',{pt:f.label}));
+    if(f.opt) lg.appendChild(h('span',{class:'otag',pt:'(opcional)'}));
+    fs.appendChild(lg);
+    if(f.hint) fs.appendChild(h('p',{class:'hint',pt:f.hint}));
+    fs.appendChild(buildOptions(f));
+    w.appendChild(fs);
+  } else {
+    var id='in_'+f.k;
+    var lb=h('label',{class:'lbl',for:id},h('span',{pt:f.label}));
+    if(f.opt) lb.appendChild(h('span',{class:'otag',pt:'(opcional)'}));
+    w.appendChild(lb);
+    if(f.hint) w.appendChild(h('p',{class:'hint',id:id+'_h',pt:f.hint}));
+    var attrs={id:id,name:f.k,autocomplete:f.ac||'off',ph:f.ph,max:f.max,min:f.min,step:f.step,inputmode:f.inputmode||(f.t==='tel'?'tel':null),'aria-describedby':f.hint?id+'_h':null};
+    var inp = f.t==='textarea' ? h('textarea',attrs) : h('input',Object.assign({type:f.t},attrs));
+    if(f.t==='textarea') inp.rows=3;
+    w.appendChild(inp);
+  }
+  w.appendChild(h('p',{class:'err',pt:f.msg||'Responda para continuar.'}));
+  return w;
+}
+
+var stepsEl=$('#steps');
+steps.forEach(function(s){
+  var sec=h('section',{class:'card','data-step':s.id,hidden:true,'aria-labelledby':'h_'+s.id});
+  sec.appendChild(h('h2',{id:'h_'+s.id,tabindex:'-1',pt:s.title}));
+  if(s.lead) sec.appendChild(h('p',{class:'lead',pt:s.lead}));
+  var g=h('div',{class:'grid'});
+  s.fields.forEach(function(f){ var el=buildField(f); f._el=el; g.appendChild(el); });
+  sec.appendChild(g);
+  s._sec=sec; stepsEl.appendChild(sec);
+});
+
+/* ---------- leitura de valores (sempre em português) ---------- */
+function read(f){
+  var el=f._el, ok=true, empty=true, value='';
+  if(f.t==='radio'||f.t==='check'){
+    var checked=$$('input[name="'+f.k+'"]:checked',el), parts=[];
+    empty=checked.length===0; ok=!empty;
+    checked.forEach(function(c){
+      var o=findOpt(f,c.value), wrap=c.closest('.optwrap'), s=c.value;
+      if(o.detail){ var t=$('.sub input[type=text]',wrap).value.trim(); if(!t){ok=false} else s+=': '+t; }
+      if(o.sub){ var subs=$$('.sub input:checked',wrap).map(function(i){return i.value}); if(!subs.length){ok=false} else s+=': '+subs.join(', '); }
+      parts.push(s);
+    });
+    value = f.t==='radio' ? (parts[0]||'') : parts.join(' | ');
+  } else {
+    var i=$('input,textarea',el); value=i.value.trim(); empty=!value; ok=!empty;
+    if(ok && f.t==='date'){ ok = value>=(f.min||'0000') && value<=(f.max||'9999'); }
+    if(ok && f.t==='number'){ var n=parseFloat(value); ok=!isNaN(n)&&n>=parseFloat(f.min||0)&&n<=parseFloat(f.max||1e9); }
+    if(ok && f.check) ok=f.check(value);
+  }
+  if(f.opt && empty) ok=true;
+  return {ok:ok,empty:empty,value:value};
+}
+function dataSnap(){
+  var d={};
+  steps.forEach(function(s){ s.fields.forEach(function(f){ if(f.t==='html'||f.t==='date_today') return; d[f.k]=read(f).value; }); });
+  return d;
+}
+
+/* ---------- fluxo ---------- */
+var idx=0, active=[], dirty=false, sent=false, currentStepIndex=0, firstName='';
+var form=$('#form'), next=$('#next'), back=$('#back'), plabel=$('#plabel'), pfill=$('#pfill'), pbar=$('#pbar'), formerr=$('#formerr');
+
+function refresh(){
+  var d=dataSnap();
+  steps.forEach(function(s){ s.fields.forEach(function(f){ if(f.showIf) f._el.hidden=!f.showIf(d); }); });
+  active=steps.filter(function(s){return !s.show||s.show(d)});
+  var pos=active.indexOf(steps[currentStepIndex]); if(pos<0) pos=0;
+  idx=pos;
+  steps.forEach(function(s){ s._sec.hidden=(s!==active[idx]); });
+  var n=active.length;
+  plabel.textContent=L('Passo')+' '+(idx+1)+' '+L('de')+' '+n;
+  var pct=Math.round(((idx+1)/n)*100); pfill.style.width=pct+'%'; pbar.setAttribute('aria-valuenow',pct);
+  back.hidden=idx===0;
+  document.body.classList.toggle('later',idx>0);
+  if(!next.disabled) next.textContent=L(idx===n-1?'Enviar minha ficha':'Continuar');
+}
+function goTo(pos,scroll){
+  currentStepIndex=steps.indexOf(active[pos]);
+  refresh();
+  if(scroll){
+    var h2=$('h2',active[idx]._sec);
+    window.scrollTo(0,0);
+    try{h2.focus({preventScroll:true})}catch(e){h2.focus()}
+  }
+}
+function validateStep(s){
+  var first=null;
+  s.fields.forEach(function(f){
+    if(f.t==='html'||f.t==='date_today'||f._el.hidden) return;
+    var r=read(f);
+    f._el.classList.toggle('bad',!r.ok);
+    if(!r.ok && !first) first=f;
+  });
+  if(first){
+    var target=$('input,textarea',first._el);
+    var top=first._el.getBoundingClientRect().top+window.pageYOffset-20;
+    window.scrollTo(0,Math.max(0,top));
+    if(target){ try{target.focus({preventScroll:true})}catch(e){target.focus()} }
+    return false;
+  }
+  return true;
+}
+
+/* ---------- idioma: aplicar textos ---------- */
+function setDoneTitle(){
+  $('#donetitle').textContent = firstName ? firstName+', '+L('sua ficha chegou até mim') : L('Sua ficha chegou até mim');
+  $('#wa').href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(lang==='es'?'Hola, Carol. Acabo de enviar mi ficha de anamnesis.':'Olá, Carol! Acabei de enviar minha ficha de anamnese.');
+}
+function applyLang(){
+  document.documentElement.lang = lang==='es'?'es':'pt-BR';
+  document.title = L('Ficha de Anamnese')+' · CS HADA 肌';
+  $$('[data-pt]').forEach(function(e){ e.textContent=L(e.getAttribute('data-pt')); });
+  $$('[data-ph]').forEach(function(e){ e.setAttribute('placeholder',L(e.getAttribute('data-ph'))); });
+  $$('[data-pal]').forEach(function(e){ e.setAttribute('aria-label',L(e.getAttribute('data-pal'))); });
+  $$('[data-s]').forEach(function(e){ e.innerHTML=S[e.getAttribute('data-s')][lang]; });
+  $$('.datebox').forEach(function(e){ e.textContent=L('Data: ')+longDate(); });
+  $$('.lang button').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-l')===lang?'true':'false'); });
+  setDoneTitle();
+  refresh();
+}
+$$('.lang button').forEach(function(b){
+  b.addEventListener('click',function(){ lang=b.getAttribute('data-l'); applyLang(); });
+});
+
+/* ---------- eventos ---------- */
+form.addEventListener('change',function(e){
+  dirty=true;
+  var t=e.target;
+  if(t.type==='radio'||t.type==='checkbox'){
+    var f=null;
+    steps.forEach(function(s){s.fields.forEach(function(x){ if(x._el&&x._el.contains(t)) f=x; })});
+    var isMain = f && t.getAttribute('name')===f.k;
+    if(isMain){
+      var o=findOpt(f,t.value);
+      if(f.t==='check'){
+        if(t.checked && o.exclusive){ $$('input[name="'+f.k+'"]',f._el).forEach(function(i){ if(i!==t) i.checked=false; }); }
+        else if(t.checked){ $$('input[name="'+f.k+'"]',f._el).forEach(function(i){ if(findOpt(f,i.value).exclusive) i.checked=false; }); }
+      }
+      $$('input[name="'+f.k+'"]',f._el).forEach(function(i){
+        var wrap=i.closest('.optwrap'), sub=$('.sub',wrap);
+        if(sub) sub.hidden=!i.checked;
+        if(sub && i.checked){ var first=$('input[type=text]',sub); if(first && !first.value){ try{first.focus({preventScroll:true})}catch(_){ } } }
+      });
+    }
+    if(f) f._el.classList.remove('bad');
+  }
+  refresh();
+});
+form.addEventListener('input',function(e){
+  dirty=true;
+  var w=e.target.closest('.field'); if(w) w.classList.remove('bad');
+});
+form.addEventListener('submit',function(e){
+  e.preventDefault();
+  formerr.hidden=true;
+  var s=active[idx];
+  if(!validateStep(s)) return;
+  if(idx<active.length-1){ goTo(idx+1,true); } else { send(); }
+});
+back.addEventListener('click',function(){ formerr.hidden=true; if(idx>0) goTo(idx-1,true); });
+
+/* ---------- envio (o e-mail chega sempre em português) ---------- */
+function payload(){
+  var p={}, nome='';
+  active.forEach(function(s){
+    s.fields.forEach(function(f){
+      if(f.t==='html'||f.t==='date_today'||f._el.hidden) return;
+      var r=read(f), key=(s.pre||'')+(f.pk||f.label||f.k);
+      if(f.k==='t_concordo') r.value = r.value ? 'Sim' : '';
+      p[key]=r.value;
+      if(f.k==='nome') nome=r.value;
+    });
+  });
+  p['Idioma da ficha']=lang==='es'?'Español':'Português';
+  p['Data do envio']=todayISO;
+  p['_subject']='Nova ficha de anamnese · '+nome;
+  var em=$('input[name="email"]'); if(em && em.value.trim()) p['_replyto']=em.value.trim();
+  return p;
+}
+function showFail(){
+  formerr.hidden=false; formerr.textContent='';
+  formerr.appendChild(h('p',{pt:'Não foi possível enviar agora. Confira sua conexão e tente de novo. Se continuar, abra este link no Safari ou no Chrome, ou envie um aviso pelo WhatsApp que eu cuido do restante.'}));
+  formerr.appendChild(h('p',{},h('a',{class:'btn ghost',href:'https://wa.me/'+WHATSAPP,target:'_blank',rel:'noopener',pt:'Avisar pelo WhatsApp'})));
+  try{ formerr.scrollIntoView({block:'center'}) }catch(e){}
+}
+function showDone(){
+  sent=true;
+  firstName=($('input[name="nome"]').value||'').trim().split(/\s+/)[0];
+  $('#app').hidden=true; $('#done').hidden=false;
+  setDoneTitle();
+  window.scrollTo(0,0);
+  try{ $('#donetitle').focus({preventScroll:true}) }catch(e){}
+}
+function send(){
+  if($('#gotcha').value){ showDone(); return; }
+  next.disabled=true; back.disabled=true; next.textContent=L('Enviando…');
+  var ctrl=('AbortController' in window)?new AbortController():null;
+  var timer=setTimeout(function(){ if(ctrl) ctrl.abort(); },25000);
+  fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload()),signal:ctrl?ctrl.signal:undefined})
+  .then(function(r){ clearTimeout(timer); if(!r.ok) throw new Error('http '+r.status); showDone(); })
+  .catch(function(err){ clearTimeout(timer); if(window.console) console.error('Envio falhou:',err); showFail(); })
+  .then(function(){ next.disabled=false; back.disabled=false; refresh(); });
+}
+window.addEventListener('beforeunload',function(e){ if(dirty&&!sent){ e.preventDefault(); e.returnValue=''; } });
+
+/* ---------- aviso para navegadores dentro de apps ---------- */
+(function(){
+  var ua=navigator.userAgent||'';
+  if(/Instagram|FBAN|FBAV|FB_IAB|FBIOS|WhatsApp|Line\/|MicroMessenger|Snapchat|TikTok/i.test(ua)){ $('#iab').hidden=false; }
+  $('#iab-x').addEventListener('click',function(){ $('#iab').hidden=true; });
+  $('#copy').addEventListener('click',function(){
+    var b=this, url=location.href.split('#')[0];
+    function ok(){ b.removeAttribute('data-pt'); b.textContent=L('Link copiado'); }
+    function fallback(){
+      var t=h('textarea',{readonly:true,style:'position:fixed;opacity:0'}); t.value=url; document.body.appendChild(t); t.select();
+      try{document.execCommand('copy'); ok();}catch(e){ b.textContent=L('Copie o endereço pela barra'); }
+      document.body.removeChild(t);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(url).then(ok,fallback); } else fallback();
+  });
+})();
+
+/* ---------- início ---------- */
+$('#app').hidden=false;
+applyLang();
+})();
+</script>
+</body>
+</html>
